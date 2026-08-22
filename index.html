@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOXORA BIO — Evidence-Grounded Intelligence for Biomedical Research</title>
+  <meta name="description" content="NOXORA BIO is an AI-powered biomedical research assistant that helps researchers explore biomedical information, diseases, compounds, and research literature with transparent evidence and citations." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <!-- Logo -->
+      <a href="#top" class="nav__logo" aria-label="NOXORA BIO Home">
+        <svg class="nav__logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" stroke="var(--accent-primary)" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="5" fill="var(--accent-primary)" opacity="0.9"/>
+          <circle cx="18" cy="6" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+          <circle cx="18" cy="30" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+          <circle cx="6" cy="18" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+          <circle cx="30" cy="18" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+          <line x1="18" y1="13" x2="18" y2="8.5" stroke="var(--accent-primary)" stroke-width="1" opacity="0.6"/>
+          <line x1="18" y1="23" x2="18" y2="27.5" stroke="var(--accent-primary)" stroke-width="1" opacity="0.6"/>
+          <line x1="13" y1="18" x2="8.5" y2="18" stroke="var(--accent-primary)" stroke-width="1" opacity="0.6"/>
+          <line x1="23" y1="18" x2="27.5" y2="18" stroke="var(--accent-primary)" stroke-width="1" opacity="0.6"/>
+          <circle cx="10" cy="10" r="1.8" fill="var(--accent-blue)" opacity="0.5"/>
+          <circle cx="26" cy="10" r="1.8" fill="var(--accent-blue)" opacity="0.5"/>
+          <circle cx="10" cy="26" r="1.8" fill="var(--accent-blue)" opacity="0.5"/>
+          <circle cx="26" cy="26" r="1.8" fill="var(--accent-blue)" opacity="0.5"/>
+          <line x1="13.5" y1="13.5" x2="10.8" y2="10.8" stroke="var(--accent-primary)" stroke-width="0.8" opacity="0.4"/>
+          <line x1="22.5" y1="13.5" x2="25.2" y2="10.8" stroke="var(--accent-primary)" stroke-width="0.8" opacity="0.4"/>
+          <line x1="13.5" y1="22.5" x2="10.8" y2="25.2" stroke="var(--accent-primary)" stroke-width="0.8" opacity="0.4"/>
+          <line x1="22.5" y1="22.5" x2="25.2" y2="25.2" stroke="var(--accent-primary)" stroke-width="0.8" opacity="0.4"/>
+        </svg>
+        <span class="nav__logo-text">NOXORA BIO</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav__links" role="list">
+        <li><a href="#overview" class="nav__link">Overview</a></li>
+        <li><a href="#assistant" class="nav__link">Research Assistant</a></li>
+        <li><a href="#compound-explorer" class="nav__link">Compound Explorer</a></li>
+        <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+        <li><a href="#sources" class="nav__link">Sources</a></li>
+      </ul>
+
+      <!-- CTA + Hamburger -->
+      <div class="nav__actions">
+        <a href="#assistant" class="btn btn--primary btn--sm">Try NOXORA BIO</a>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="nav__mobile" id="mobile-menu" role="dialog" aria-label="Mobile navigation" hidden>
+      <ul class="nav__mobile-links" role="list">
+        <li><a href="#overview" class="nav__link">Overview</a></li>
+        <li><a href="#assistant" class="nav__link">Research Assistant</a></li>
+        <li><a href="#compound-explorer" class="nav__link">Compound Explorer</a></li>
+        <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+        <li><a href="#sources" class="nav__link">Sources</a></li>
+        <li><a href="#assistant" class="btn btn--primary" style="display:inline-block;margin-top:0.5rem;">Try NOXORA BIO</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="top" aria-labelledby="hero-headline">
+    <!-- Background canvas for particle/grid effect -->
+    <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero__inner container">
+      <div class="hero__content">
+        <div class="hero__badge" aria-label="Status: Research Intelligence Demo">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          Research Intelligence Demo
+        </div>
+
+        <h1 class="hero__headline" id="hero-headline">
+          Evidence-Grounded Intelligence<br/>
+          <span class="gradient-text">for Biomedical Research</span>
+        </h1>
+
+        <p class="hero__subtext">
+          Explore biomedical literature, compounds, diseases, and research evidence with an AI assistant designed to show you where the answers come from.
+        </p>
+
+        <div class="hero__cta-group">
+          <a href="#assistant" class="btn btn--primary btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            Explore the Research Assistant
+          </a>
+          <a href="#how-it-works" class="btn btn--ghost btn--lg">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero__meta" aria-label="Product category">
+          <span class="hero__meta-tag">Biomedical AI</span>
+          <span class="hero__meta-sep" aria-hidden="true">•</span>
+          <span class="hero__meta-tag">Evidence First</span>
+          <span class="hero__meta-sep" aria-hidden="true">•</span>
+          <span class="hero__meta-tag">Research Grade</span>
+        </div>
+      </div>
+
+      <div class="hero__preview" aria-label="NOXORA BIO interface preview">
+        <div class="hero__preview-card">
+          <div class="hero__preview-header">
+            <div class="hero__preview-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="hero__preview-title">NOXORA BIO Research Assistant</span>
+            <span class="demo-badge" aria-label="Demo mode active">DEMO</span>
+          </div>
+
+          <div class="hero__preview-body">
+            <!-- Sample question -->
+            <div class="preview-msg preview-msg--user">
+              <div class="preview-msg__bubble">
+                What is the evidence for metformin's role in cancer prevention?
+              </div>
+            </div>
+
+            <!-- AI Response preview -->
+            <div class="preview-msg preview-msg--ai">
+              <div class="preview-ai-header" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="4" fill="var(--accent-primary)"/>
+                  <circle cx="18" cy="6" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                  <circle cx="30" cy="18" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                  <circle cx="6" cy="18" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                  <circle cx="18" cy="30" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                </svg>
+                <span>NOXORA BIO</span>
+                <span class="preview-ai-model">AI Synthesis</span>
+              </div>
+              <p class="preview-msg__text">
+                Metformin, a biguanide commonly used for type 2 diabetes, has shown <strong>promising anti-tumorigenic properties</strong> in preclinical and epidemiological studies. Key mechanisms include AMPK activation and mTOR pathway inhibition...
+              </p>
+              <!-- Evidence snippets -->
+              <div class="preview-evidence">
+                <div class="preview-evidence__label">Retrieved Evidence</div>
+                <div class="preview-evidence__item">
+                  <span class="preview-evidence__src">PubMed</span>
+                  <span class="preview-evidence__text">AMPK activation by metformin inhibits mTOR signaling in cancer cell lines...</span>
+                </div>
+                <div class="preview-evidence__item">
+                  <span class="preview-evidence__src">ChEMBL</span>
+                  <span class="preview-evidence__text">Metformin (DB00331): Anti-proliferative activity observed across multiple tumor types...</span>
+                </div>
+              </div>
+              <!-- Confidence -->
+              <div class="preview-confidence">
+                <span class="preview-confidence__label">Evidence Strength</span>
+                <span class="preview-confidence__bar" aria-label="Evidence strength: Moderate">
+                  <span class="preview-confidence__fill" style="width:60%" aria-hidden="true"></span>
+                </span>
+                <span class="preview-confidence__text evidence--moderate">Moderate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OVERVIEW / VALUE PROPOSITION
+  ============================================================ -->
+  <section class="section section--dark" id="overview" aria-labelledby="overview-heading">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Why NOXORA BIO</p>
+        <h2 class="section__title" id="overview-heading">
+          Biomedical Research Needs<br/>
+          <span class="gradient-text">More Than a Chatbot</span>
+        </h2>
+        <p class="section__subtitle">
+          Generic AI assistants hallucinate, lack domain structure, and hide their reasoning. NOXORA BIO is purpose-built for research integrity.
+        </p>
+      </div>
+
+      <div class="features-grid reveal">
+
+        <div class="feature-card" tabindex="0">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v1M12 15v1"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Evidence Grounded</h3>
+          <p class="feature-card__body">
+            Answers are designed around retrieved biomedical information rather than unsupported AI generation. Every synthesis traces back to specific evidence.
+          </p>
+          <div class="feature-card__tag">RAG Architecture</div>
+        </div>
+
+        <div class="feature-card" tabindex="0">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Structured Biology</h3>
+          <p class="feature-card__body">
+            NOXORA BIO is designed to work with structured information about compounds, molecules, diseases and research — not just unstructured text.
+          </p>
+          <div class="feature-card__tag">Compound Intelligence</div>
+        </div>
+
+        <div class="feature-card" tabindex="0">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+              <path d="M8 16h.01M12 16h.01M16 16h.01"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Transparent Uncertainty</h3>
+          <p class="feature-card__body">
+            When evidence is limited or uncertain, NOXORA BIO clearly communicates that uncertainty rather than presenting speculation as fact.
+          </p>
+          <div class="feature-card__tag">Epistemic Honesty</div>
+        </div>
+
+        <div class="feature-card" tabindex="0">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Traceable Sources</h3>
+          <p class="feature-card__body">
+            Researchers can inspect the sources behind every answer. Citations, source types, identifiers and evidence cards are always visible.
+          </p>
+          <div class="feature-card__tag">Full Traceability</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESEARCH ASSISTANT (Main Interactive Section)
+  ============================================================ -->
+  <section class="section section--assistant" id="assistant" aria-labelledby="assistant-heading">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Interactive Demo</p>
+        <h2 class="section__title" id="assistant-heading">Ask NOXORA BIO</h2>
+        <p class="section__subtitle">
+          Explore diseases, compounds, mechanisms, and biomedical research.
+        </p>
+        <div class="demo-mode-banner" role="status" aria-live="polite">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+          <strong>DEMO MODE</strong>
+          <span>— Responses use simulated retrieval data. Connect to PubMed, ChEMBL or other validated sources for production use.</span>
+        </div>
+      </div>
+
+      <div class="assistant-layout reveal">
+        <!-- Left: Chat Interface -->
+        <div class="chat-panel">
+          <div class="chat-panel__header">
+            <div class="chat-panel__title">
+              <svg width="18" height="18" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="4" fill="var(--accent-primary)"/>
+                <circle cx="18" cy="6" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                <circle cx="30" cy="18" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                <circle cx="6" cy="18" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+                <circle cx="18" cy="30" r="2" fill="var(--accent-teal)" opacity="0.8"/>
+              </svg>
+              Research Assistant
+            </div>
+            <button class="btn btn--ghost btn--xs" id="clear-chat" aria-label="Clear conversation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14H6L5 6"/>
+                <path d="M10 11v6M14 11v6"/>
+                <path d="M9 6V4h6v2"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+
+          <!-- Example Prompts -->
+          <div class="example-prompts" id="example-prompts" aria-label="Example questions">
+            <p class="example-prompts__label">Try asking:</p>
+            <div class="example-prompts__list">
+              <button class="example-prompt" data-query="What is known about metformin and cancer research?" aria-label="Ask about metformin and cancer research">Metformin & Cancer</button>
+              <button class="example-prompt" data-query="What are the known properties of aspirin?" aria-label="Ask about aspirin properties">Aspirin Properties</button>
+              <button class="example-prompt" data-query="Summarize research related to Alzheimer's disease." aria-label="Ask about Alzheimer's disease research">Alzheimer's Research</button>
+              <button class="example-prompt" data-query="What targets are associated with EGFR?" aria-label="Ask about EGFR targets">EGFR Targets</button>
+              <button class="example-prompt" data-query="What evidence exists for caffeine's neuroprotective effects?" aria-label="Ask about caffeine neuroprotection">Caffeine & Neuroprotection</button>
+              <button class="example-prompt" data-query="What is the current research and evidence on Diabetes Type 1?" aria-label="Ask about Diabetes Type 1">Diabetes Type 1</button>
+              <button class="example-prompt" data-query="What is the current research and evidence on Diabetes Type 2?" aria-label="Ask about Diabetes Type 2">Diabetes Type 2</button>
+              <button class="example-prompt" data-query="Summarize research and evidence related to Parkinson's disease." aria-label="Ask about Parkinson's Disease">Parkinson's Disease</button>
+            </div>
+          </div>
+
+          <!-- Conversation Area -->
+          <div class="chat-conversation" id="chat-conversation" role="log" aria-live="polite" aria-label="Conversation">
+            <!-- Messages injected by JS -->
+          </div>
+
+          <!-- Input Area -->
+          <div class="chat-input-area">
+            <form class="chat-form" id="chat-form" aria-label="Send a biomedical research question">
+              <textarea
+                class="chat-input"
+                id="chat-input"
+                placeholder="Ask about a disease, compound, mechanism, or research finding..."
+                rows="1"
+                aria-label="Research question input"
+                aria-multiline="false"
+                autocomplete="off"
+              ></textarea>
+              <button type="submit" class="chat-send" aria-label="Send question" id="send-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </form>
+            <p class="chat-disclaimer" role="note">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              Research tool only. Not medical advice. Always verify with qualified professionals.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Evidence Sidebar -->
+        <aside class="evidence-panel" id="evidence-panel" aria-label="Evidence context panel">
+          <div class="evidence-panel__header">
+            <h3 class="evidence-panel__title">Evidence Context</h3>
+            <span class="evidence-panel__status" id="evidence-status">
+              <span class="status-dot status-dot--idle" aria-hidden="true"></span>
+              Awaiting query
+            </span>
+          </div>
+
+          <div class="evidence-panel__body" id="evidence-body">
+            <!-- Default empty state -->
+            <div class="evidence-empty" id="evidence-empty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <p>Ask a question to see retrieved evidence and sources here.</p>
+            </div>
+
+            <!-- Evidence content injected by JS -->
+            <div id="evidence-content" hidden>
+              <!-- Filled dynamically -->
+            </div>
+          </div>
+
+          <!-- Planned Data Sources -->
+          <div class="evidence-panel__sources-label">
+            <span>Planned Data Sources</span>
+          </div>
+          <div class="source-badges" aria-label="Planned integration sources">
+            <span class="source-badge source-badge--pubmed">PubMed</span>
+            <span class="source-badge source-badge--chembl">ChEMBL</span>
+            <span class="source-badge source-badge--ct">ClinicalTrials</span>
+            <span class="source-badge source-badge--uniprot">UniProt</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section class="section section--dark" id="how-it-works" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Architecture</p>
+        <h2 class="section__title" id="how-heading">How NOXORA BIO Works</h2>
+        <p class="section__subtitle">
+          A retrieval-augmented pipeline designed for biomedical research integrity.
+        </p>
+      </div>
+
+      <!-- Process Steps -->
+      <div class="process-steps reveal" aria-label="Four-step process">
+        <div class="process-step" tabindex="0">
+          <div class="process-step__num" aria-hidden="true">01</div>
+          <div class="process-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3 class="process-step__title">Ask</h3>
+          <p class="process-step__body">User asks a biomedical research question in natural language.</p>
+        </div>
+
+        <div class="process-connector" aria-hidden="true">
+          <div class="process-connector__line"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" class="process-connector__arrow">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <div class="process-step" tabindex="0">
+          <div class="process-step__num" aria-hidden="true">02</div>
+          <div class="process-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </div>
+          <h3 class="process-step__title">Retrieve</h3>
+          <p class="process-step__body">Relevant biomedical evidence is retrieved from trusted sources.</p>
+        </div>
+
+        <div class="process-connector" aria-hidden="true">
+          <div class="process-connector__line"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" class="process-connector__arrow">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <div class="process-step" tabindex="0">
+          <div class="process-step__num" aria-hidden="true">03</div>
+          <div class="process-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3 class="process-step__title">Analyze</h3>
+          <p class="process-step__body">AI synthesizes retrieved evidence into a structured, grounded response.</p>
+        </div>
+
+        <div class="process-connector" aria-hidden="true">
+          <div class="process-connector__line"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" class="process-connector__arrow">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <div class="process-step" tabindex="0">
+          <div class="process-step__num" aria-hidden="true">04</div>
+          <div class="process-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="process-step__title">Verify</h3>
+          <p class="process-step__body">Researcher reviews evidence, uncertainty indicators and traceable sources.</p>
+        </div>
+      </div>
+
+      <!-- RAG Visualization -->
+      <div class="rag-diagram reveal" aria-label="Data grounding workflow visualization">
+        <div class="rag-diagram__title">Data Grounding Workflow</div>
+        <div class="rag-flow">
+          <div class="rag-node rag-node--input">
+            <div class="rag-node__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <span>User Question</span>
+          </div>
+          <div class="rag-arrow" aria-hidden="true">
+            <div class="rag-arrow__line"></div>
+            <svg viewBox="0 0 10 20" fill="none">
+              <path d="M5 0 L5 20" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            </svg>
+          </div>
+          <div class="rag-node rag-node--retrieve">
+            <div class="rag-node__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+            <span>Biomedical Retrieval</span>
+          </div>
+          <div class="rag-arrow" aria-hidden="true">
+            <svg viewBox="0 0 10 20" fill="none">
+              <path d="M5 0 L5 20" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            </svg>
+          </div>
+          <div class="rag-node rag-node--evidence">
+            <div class="rag-node__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <span>Evidence Context</span>
+          </div>
+          <div class="rag-arrow" aria-hidden="true">
+            <svg viewBox="0 0 10 20" fill="none">
+              <path d="M5 0 L5 20" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            </svg>
+          </div>
+          <div class="rag-node rag-node--ai">
+            <div class="rag-node__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M9 9h6M9 12h6M9 15h4"/>
+              </svg>
+            </div>
+            <span>AI Synthesis</span>
+          </div>
+          <div class="rag-arrow" aria-hidden="true">
+            <svg viewBox="0 0 10 20" fill="none">
+              <path d="M5 0 L5 20" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            </svg>
+          </div>
+          <div class="rag-node rag-node--output">
+            <div class="rag-node__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <span>Cited Answer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMPOUND EXPLORER
+  ============================================================ -->
+  <section class="section section--compound" id="compound-explorer" aria-labelledby="compound-heading">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Domain Intelligence</p>
+        <h2 class="section__title" id="compound-heading">Compound Explorer</h2>
+        <p class="section__subtitle">
+          Inspect structured information about compounds and molecules.
+        </p>
+      </div>
+
+      <div class="compound-layout reveal">
+        <!-- Left: Search + Cards -->
+        <div class="compound-browser">
+          <div class="compound-search-wrap">
+            <svg class="compound-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              class="compound-search"
+              id="compound-search"
+              placeholder="Search a compound..."
+              aria-label="Search compounds"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="compound-cards" id="compound-cards" role="list">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Detail + Molecule Viz -->
+        <div class="compound-detail-panel" id="compound-detail-panel" aria-label="Compound details">
+          <div class="compound-detail-empty" id="compound-detail-empty">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="2" x2="12" y2="8"/>
+              <line x1="12" y1="16" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="8" y2="12"/>
+              <line x1="16" y1="12" x2="22" y2="12"/>
+            </svg>
+            <p>Select a compound to view structured information and molecular visualization.</p>
+          </div>
+          <div class="compound-detail" id="compound-detail" hidden>
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESEARCH INSIGHTS
+  ============================================================ -->
+  <section class="section section--dark" id="sources" aria-labelledby="insights-heading">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Capabilities</p>
+        <h2 class="section__title" id="insights-heading">Research Intelligence</h2>
+        <p class="section__subtitle">Three interconnected domains of biomedical knowledge.</p>
+      </div>
+
+      <div class="insights-grid reveal">
+
+        <div class="insight-card" tabindex="0">
+          <div class="insight-card__accent insight-card__accent--1" aria-hidden="true"></div>
+          <div class="insight-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3 class="insight-card__title">Disease Research</h3>
+          <p class="insight-card__body">Surface relevant research and summarize biomedical findings across disease areas, mechanisms, and therapeutic targets.</p>
+          <ul class="insight-card__features">
+            <li>Disease mechanism summaries</li>
+            <li>Target identification</li>
+            <li>Treatment research synthesis</li>
+          </ul>
+        </div>
+
+        <div class="insight-card" tabindex="0">
+          <div class="insight-card__accent insight-card__accent--2" aria-hidden="true"></div>
+          <div class="insight-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="18" cy="18" r="3"/>
+              <circle cx="6" cy="6" r="3"/>
+              <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+              <path d="M11 18H8a2 2 0 0 1-2-2V9"/>
+            </svg>
+          </div>
+          <h3 class="insight-card__title">Compound Intelligence</h3>
+          <p class="insight-card__body">Explore compound properties, pharmacological targets, interaction profiles and structural information from structured databases.</p>
+          <ul class="insight-card__features">
+            <li>Molecular properties</li>
+            <li>Target binding profiles</li>
+            <li>Activity data</li>
+          </ul>
+        </div>
+
+        <div class="insight-card" tabindex="0">
+          <div class="insight-card__accent insight-card__accent--3" aria-hidden="true"></div>
+          <div class="insight-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <h3 class="insight-card__title">Literature Discovery</h3>
+          <p class="insight-card__body">Find and synthesize relevant research literature with evidence grounding, source tracing and confidence indicators for every claim.</p>
+          <ul class="insight-card__features">
+            <li>Study synthesis</li>
+            <li>Evidence ranking</li>
+            <li>Citation tracing</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESPONSIBLE AI
+  ============================================================ -->
+  <section class="section section--responsible" id="responsible" aria-labelledby="responsible-heading">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Ethics & Safety</p>
+        <h2 class="section__title" id="responsible-heading">Built for Responsible Research</h2>
+        <p class="section__subtitle">
+          NOXORA BIO is designed with research integrity as a foundational requirement, not an afterthought.
+        </p>
+      </div>
+
+      <div class="responsible-grid reveal">
+        <div class="responsible-card" tabindex="0">
+          <div class="responsible-card__num" aria-hidden="true">01</div>
+          <h3 class="responsible-card__title">Evidence Over Speculation</h3>
+          <p class="responsible-card__body">Every response is grounded in retrieved biomedical evidence. Unsupported claims are explicitly flagged.</p>
+        </div>
+        <div class="responsible-card" tabindex="0">
+          <div class="responsible-card__num" aria-hidden="true">02</div>
+          <h3 class="responsible-card__title">Transparent Uncertainty</h3>
+          <p class="responsible-card__body">NOXORA BIO communicates what it doesn't know. Evidence strength indicators are always visible to the researcher.</p>
+        </div>
+        <div class="responsible-card" tabindex="0">
+          <div class="responsible-card__num" aria-hidden="true">03</div>
+          <h3 class="responsible-card__title">Traceable Sources</h3>
+          <p class="responsible-card__body">All responses include source attribution, identifiers, and links so researchers can independently verify findings.</p>
+        </div>
+        <div class="responsible-card" tabindex="0">
+          <div class="responsible-card__num" aria-hidden="true">04</div>
+          <h3 class="responsible-card__title">Research Use Only</h3>
+          <p class="responsible-card__body">NOXORA BIO is a research and informational tool. It is explicitly not a clinical, diagnostic, or treatment system.</p>
+        </div>
+      </div>
+
+      <div class="medical-disclaimer reveal" role="note" aria-label="Medical disclaimer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-warning)" stroke-width="2" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>Medical Disclaimer</strong>
+          <p>NOXORA BIO is a research and informational tool. It is <strong>not medical advice</strong> and should not be used for diagnosis, treatment, or clinical decision-making. Always verify information with qualified professionals and authoritative sources. Demo responses shown here are simulated for interface demonstration purposes only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#top" class="nav__logo" aria-label="NOXORA BIO Home">
+            <svg class="nav__logo-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="17" stroke="var(--accent-primary)" stroke-width="1.5"/>
+              <circle cx="18" cy="18" r="5" fill="var(--accent-primary)" opacity="0.9"/>
+              <circle cx="18" cy="6" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+              <circle cx="18" cy="30" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+              <circle cx="6" cy="18" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+              <circle cx="30" cy="18" r="2.5" fill="var(--accent-teal)" opacity="0.8"/>
+            </svg>
+            <span class="nav__logo-text">NOXORA BIO</span>
+          </a>
+          <p class="footer__tagline">Evidence-grounded intelligence for biomedical research.</p>
+          <p class="footer__proto">Research prototype • For informational purposes only</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul role="list">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#assistant">Research Assistant</a></li>
+            <li><a href="#compound-explorer">Compound Explorer</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__disclaimer">
+          NOXORA BIO is a research prototype. Not medical advice. Not for clinical use. Always verify with qualified professionals.
+        </p>
+        <p class="footer__copy">© 2025 NOXORA BIO — Demo Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Compound Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Compound detail" hidden>
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modal-close" aria-label="Close compound detail">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal__content" id="modal-content">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
